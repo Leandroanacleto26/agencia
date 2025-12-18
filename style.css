@@ -1,0 +1,216 @@
+/* ==================================================
+   Agência Criativa Web – CSS Refatorado
+   Metodologia: BEM (Block, Element, Modifier)
+   Objetivo: Código organizado, reutilizável e sustentável
+   ================================================== */
+
+/* =========================
+   1. RESET E VARIÁVEIS
+   ========================= */
+
+:root {
+  --color-primary: #6c63ff;
+  --color-secondary: #111827;
+  --color-light: #ffffff;
+  --color-gray: #6b7280;
+  --color-bg: #f9fafb;
+
+  --font-base: 'Arial', sans-serif;
+
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-base);
+  background-color: var(--color-bg);
+  color: var(--color-secondary);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* =========================
+   2. CLASSES UTILITÁRIAS
+   ========================= */
+
+.u-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.u-text-center {
+  text-align: center;
+}
+
+.u-margin-bottom {
+  margin-bottom: var(--spacing-md);
+}
+
+/* =========================
+   3. HEADER / NAVBAR
+   ========================= */
+
+.header {
+  background-color: var(--color-light);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.header__content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-sm) 0;
+}
+
+.header__logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.header__nav {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.header__link {
+  text-decoration: none;
+  color: var(--color-secondary);
+  font-weight: 500;
+}
+
+.header__link:hover {
+  color: var(--color-primary);
+}
+
+/* =========================
+   4. HERO / DESTAQUE
+   ========================= */
+
+.hero {
+  background: linear-gradient(135deg, var(--color-primary), #4f46e5);
+  color: var(--color-light);
+  padding: var(--spacing-lg) 0;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.hero__title {
+  font-size: 2.5rem;
+}
+
+.hero__text {
+  max-width: 600px;
+}
+
+.hero__button {
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-md);
+  background-color: var(--color-light);
+  color: var(--color-primary);
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero__button--primary:hover {
+  opacity: 0.9;
+}
+
+/* =========================
+   5. SERVIÇOS
+   ========================= */
+
+.services {
+  padding: var(--spacing-lg) 0;
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.services__card {
+  background-color: var(--color-light);
+  padding: var(--spacing-md);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.services__title {
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-primary);
+}
+
+.services__description {
+  color: var(--color-gray);
+}
+
+/* =========================
+   6. PORTFÓLIO
+   ========================= */
+
+.portfolio {
+  background-color: var(--color-light);
+  padding: var(--spacing-lg) 0;
+}
+
+.portfolio__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.portfolio__item {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* =========================
+   7. FOOTER
+   ========================= */
+
+.footer {
+  background-color: var(--color-secondary);
+  color: var(--color-light);
+  padding: var(--spacing-md) 0;
+}
+
+.footer__text {
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* =========================
+   8. RESPONSIVIDADE
+   ========================= */
+
+@media (max-width: 768px) {
+  .header__content {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+}
